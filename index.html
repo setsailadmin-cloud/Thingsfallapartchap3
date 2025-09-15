@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things Fall Apart - Chapter 3 Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #4682B4 0%, #5F9EA0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #F0F8FF;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 3px solid #4682B4;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4682B4 0%, #5F9EA0 100%);
+            color: #F0F8FF;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #36648B;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .chapter-section {
+            background: #F8F8FF;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 6px solid #4682B4;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.1);
+        }
+
+        .chapter-title {
+            font-size: 2.2em;
+            color: #4682B4;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #5F9EA0 0%, #4682B4 100%);
+            color: #F0F8FF;
+            padding: 15px 20px;
+            margin: 30px 0 20px 0;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(70, 130, 180, 0.2);
+        }
+
+        .category-description {
+            background: #E0F6FF;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 2px solid #87CEEB;
+            font-style: italic;
+            color: #4682B4;
+            text-align: center;
+        }
+
+        .question-block {
+            background: #F0FFFF;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #87CEEB;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 5px 15px rgba(135, 206, 235, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .question {
+            padding: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #F0FFFF 0%, #E0F6FF 100%);
+            border-bottom: 2px solid #87CEEB;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .question:hover {
+            background: linear-gradient(135deg, #E0F6FF 0%, #B0E0E6 100%);
+        }
+
+        .question-text {
+            color: #36648B;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        .click-indicator {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #87CEEB;
+            font-size: 1.4em;
+            transition: transform 0.3s;
+            font-weight: bold;
+        }
+
+        .question.active .click-indicator {
+            transform: translateY(-50%) rotate(180deg);
+            color: #4682B4;
+        }
+
+        .answer {
+            padding: 25px;
+            background: #F0F8FF;
+            border-top: 2px dashed #87CEEB;
+            display: none;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #4682B4;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+
+        .answer-label::before {
+            content: "💧";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .answer-text {
+            color: #36648B;
+            line-height: 1.7;
+            font-size: 1.05em;
+            padding-left: 20px;
+            border-left: 3px solid #87CEEB;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #E0F6FF 0%, #B0E0E6 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 3px solid #87CEEB;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(135, 206, 235, 0.2);
+        }
+
+        .instructions p {
+            color: #4682B4;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .progress-bar {
+            background: #87CEEB;
+            height: 4px;
+            border-radius: 2px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4682B4;
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .chapter-section {
+                padding: 20px;
+            }
+            
+            .question {
+                padding: 15px;
+            }
+            
+            .click-indicator {
+                right: 15px;
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Things Fall Apart</h1>
+            <p>Interactive Study Guide - Chapter Three</p>
+        </div>
+
+        <div class="content">
+            <div class="instructions">
+                <p>Click on any question below to reveal the answer</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="chapter-section">
+                <h2 class="chapter-title">Chapter Three</h2>
+
+                <!-- Reading Comprehension Section -->
+                <div class="category-header">
+                    Reading Comprehension
+                </div>
+                <div class="category-description">
+                    Understanding basic content, events, and character interactions
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q1')">
+                        <div class="question-text">What effect does Achebe achieve with his repetition of the phrase "they came" in the second paragraph?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q1">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Most of Achebe's rhetorical choices so far have helped achieve a rhythmic, musical effect. This repetition is no exception. Also, the repetition of "they came" emphasizes the frequency of the people's visit to the Oracle, establishing the fact that the Ibo's religion is an intrinsic part of their daily lives.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q2')">
+                        <div class="question-text">Why must people crawl when visiting Agbala?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q2">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">The entrance to the Oracle's shrine is described as a round opening no larger than the entrance to a hen house, so, on a literal level, visitors must crawl on their bellies simply to fit through the entrance. Crawling on their bellies could also suggest their fear and reverence of this powerful god.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q4')">
+                        <div class="question-text">When Okonkwo's father visits the oracle, what does he learn?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q4">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Okonkwo's father learns that the reason he is not successful has nothing to do with angering the gods; instead, Unoka is accused of being a lazy and weak man.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q8')">
+                        <div class="question-text">Who is Nwakibie? How does the reader know that he is successful?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q8">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Nwakibie is the man from whom Okonkwo gets his first start in life. Okonkwo goes to him to get seed yams. The reader knows that Nwakibie is successful because of his many barns and wives and children, as well as the number of titles that he holds.</div>
+                    </div>
+                </div>
+
+                <!-- Cultural Analysis Section -->
+                <div class="category-header">
+                    Cultural Analysis
+                </div>
+                <div class="category-description">
+                    Understanding Ibo spiritual beliefs, customs, and cultural significance
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q3')">
+                        <div class="question-text">Why might it be unusual that a woman is the one who serves and can see Agbala?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q3">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">In traditional Ibo society, women are largely an underclass. They take care of the men and the children. In this instance, however, a woman is given the privilege of seeing Agbala. In this instance, a woman is as feared as a god.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q5')">
+                        <div class="question-text">What is a chi? How is it important in the story?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q5">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">The chi is a personal god, that which influences a person's life. The chi is important in the story first because it was believed that the chi played a significant role in determining a person's fate, and second because Okonkwo believes that he can work his way out of having a bad chi like his father.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q6')">
+                        <div class="question-text">Why is Unoka left to die in the Evil Forest?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q6">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Unoka is left to die in the evil forest because he has a swelling of the stomach. The tribe believes that a swelling of the stomach is an abomination to the earth.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q7')">
+                        <div class="question-text">Reread the first part of this chapter and the last paragraph before the break. Why does Achebe begin and end this section with the same information? What is he repeating?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q7">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Achebe begins and ends this section by relating to the reader the fact that Okonkwo "did not have the start in life which many young had." The middle part of the story tells the reader about Unoka and his relationship with his chi. Perhaps Achebe is illustrating for the reader that a person is capable of changing his or her chi even if Unoka chose not to do so.</div>
+                    </div>
+                </div>
+
+                <!-- Critical Thinking Section -->
+                <div class="category-header">
+                    Critical Thinking
+                </div>
+                <div class="category-description">
+                    Analyzing author techniques, deeper meanings, and literary significance
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q9')">
+                        <div class="question-text">What does Nwakibie mean when he says, "You will have what is good for you and I will have what is good for me. Let the kite perch and let the eagle perch too. If one says no to the other, let his wing break"?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q9">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Spoken before witnesses, this is clearly a part of a ritual to enter into a contract. Okonkwo has come to request Nwakibie's help, and Nwakibie is assuring him and everyone else present that he intends to enter into a mutually beneficial contract with the young Okonkwo.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q10')">
+                        <div class="question-text">What is the meaning of the following: "...an old woman is always uneasy when dry bones are mentioned in a proverb"? How does this relate to Okonkwo?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q10">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">In context, the proverb is mentioned when the men are making fun of a fellow tribesman who does not honor his dead father. Okonkwo is uneasy because of the relationship he had with his father.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q11')">
+                        <div class="question-text">Why does Nwakibie agree to let Okonkwo use his yams for share-cropping?</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q11">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">Nwakibie believes that Okonkwo is a hard worker; Nwakibie has not let other people use his yams because he believes that the young people in the tribe are lazy.</div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question" onclick="toggleAnswer('q14')">
+                        <div class="question-text">Analyze the several literary techniques used in this chapter.</div>
+                        <div class="click-indicator">▼</div>
+                    </div>
+                    <div class="answer" id="q14">
+                        <div class="answer-label">Answer</div>
+                        <div class="answer-text">"But the year had gone mad." – personification and hyperbole. Nature is personified in this polytheistic (perhaps even pantheistic) culture. Here the hardworking seem punished and the lazy rewarded in this exaggeration of an unusual weather pattern. "That year the harvest was sad, like a funeral...." – simile. The failure of the crop is more than a mere disappointment; it is the occasion of grief. There is a connection between this harvest and death. "He knew that he was a fierce fighter, but that year had been enough to break the heart of a lion." – hyperbole. The implication is that Okonkwo, a fierce fighter, was nearly broken. "A proud heart can survive a general failure because such a failure does not prick its pride." – proverb. Achebe emphasizes that Okonkwo's ability to overcome the current hardship is not unique but built into the wisdom of his culture.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let answeredCount = 0;
+        const totalQuestions = 12;
+
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            const question = answer.previousElementSibling;
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                question.classList.remove('active');
+                answeredCount--;
+            } else {
+                answer.classList.add('show');
+                question.classList.add('active');
+                answeredCount++;
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percentage = Math.round((answeredCount / totalQuestions) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // Add keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close all open answers
+                document.querySelectorAll('.answer.show').forEach(answer => {
+                    answer.classList.remove('show');
+                    answer.previousElementSibling.classList.remove('active');
+                });
+                answeredCount = 0;
+                updateProgress();
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
